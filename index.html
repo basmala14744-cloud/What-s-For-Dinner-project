@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's For Dinner</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+
+<body class="font-poppins ">
+    <header class="bg-white shadow-sm ">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <div class="flex items-center space-x-3">
+                    <i class=" icon text-white text-xl fa fa-utensils bg-orange-500 p-3 rounded-circle mr-4 w-12 h-12"></i>
+                    <a class="navbar-brand fw-bold text-gray-900" href="#">What's For Dinner</a>
+                    <p class=" text-gray-500">Your daily meal inspiration</p>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse " id="navbarNav">
+                    <ul class="navbar-nav ms-auto ">
+                        <li class="nav-item p-3">
+                            <i
+                                class="fa fa-bookmark text-gray-600   "></i>
+                        </li>
+                        <li class="nav-item p-3">
+                            <i
+                                class="fa fa-clock-rotate-left text-gray-600  "></i>
+                        </li>
+                        <li class="nav-item p-3">
+                            <i class="fa fa-gear text-gray-600   "></i>
+                        </li>
+                        <li class="nav-item p-3 ">
+                            <img src="avatar-4.jpg" alt="" class=" image rounded-circle border " width="35"
+                                height="35">
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+     <main id="main-content" class="container py-4 py-md-5">
+        <section id="recipe-display-section" class="recipe-card mb-5">
+            <div class="row g-0">
+                <div class="col-lg-5 position-relative recipe-image-container">
+                    <img id="recipeImage" class="recipe-image w-100 h-100" src="" alt="French Onion Soup">
+                    <div class="position-absolute top-0 start-0 m-4 rating-badge">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-star text-warning me-1"></i>
+                            <span class="fw-semibold text-dark" id="averageRating">4.7</span>
+                            <span class="text-muted ms-1" id="reviewCount">(267 reviews)</span>
+                        </div>
+                    </div>
+                    <div class="position-absolute bottom-0 start-0 end-0 m-3 m-md-4">
+                        <div class="info-card">
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <i class="fas fa-clock text-warning info-icon"></i>
+                                    <p class="text-muted small mb-1">Prep Time</p>
+                                    <p class="fw-bold text-dark mb-0" id="prepTime">15 min</p>
+                                </div>
+                                <div class="col-4">
+                                    <i class="fas fa-fire text-danger info-icon"></i>
+                                    <p class="text-muted small mb-1">Cook Time</p>
+                                    <p class="fw-bold text-dark mb-0" id="cookTime">60 min</p>
+                                </div>
+                                <div class="col-4">
+                                    <i class="fas fa-users text-primary info-icon"></i>
+                                    <p class="text-muted small mb-1">Servings</p>
+                                    <p class="fw-bold text-dark mb-0" id="servings">4 people</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 p-4 p-md-5">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4">
+                        <div class="mb-3 mb-md-0">
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                <span class="difficultyBadge">Intermediate</span>
+                                <span class="categoryBadge">French</span>
+                            </div>
+                            <h1 class="h2 fw-bold text-dark mb-1" id="recipeName">French Onion Soup</h1>
+                            <p class=" text-gray-600" id="recipeDescription">Rich beef broth with caramelized onions and melted cheese</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="action-btn">
+                                <i class="fas fa-bookmark text-gray-600"></i>
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-share-nodes text-gray-600"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <ul class="nav nav-tabs border-0 mb-4" id="recipeTabs" role="tablist">
+                <li class="nav-item col-3 p-0" role="presentation">
+                    <button
+                        class="tab-button w-100 active"
+                        id="ingredients-tab-btn" data-bs-toggle="tab" data-bs-target="#ingredients" type="button" role="tab">
+                        <i class="fas fa-list-check me-1 d-none d-md-inline"></i>
+                        <span class="fw-bold">Ingredients</span>
+                    </button>
+                </li>
+                <li class="nav-item col-3 p-0" role="presentation">
+                    <button
+                        class="tab-button w-100"
+                         id="ingredients-tab-btn" data-bs-toggle="tab" data-bs-target="#instructions" type="button" role="tab">
+                        <i class="fas fa-book-open me-1 d-none d-md-inline text-gray-600"></i>
+                        <span class="fw-bold text-gray-600">Instructions</span>
+                    </button>
+                </li>
+                <li class="nav-item col-3 p-0" role="presentation">
+                    <button
+                        class="tab-button w-100"
+                         id="ingredients-tab-btn" data-bs-toggle="tab" data-bs-target="#nutrition" type="button" role="tab">
+                        <i class="fas fa-chart-pie me-1 d-none d-md-inline text-gray-600"></i>
+                        <span class="fw-bold text-gray-600">Nutrition</span>
+                    </button>
+                </li>
+                </li>
+                <li class="nav-item col-3 p-0" role="presentation">
+                    <button
+                        class="tab-button w-100"
+                         id="ingredients-tab-btn" data-bs-toggle="tab" data-bs-target="#ingredients" type="button" role="tab">
+                        <i class="fas fa-lightbulb me-1 d-none d-md-inline text-gray-600"></i>
+                        <span class="fw-bold text-gray-600">Chef's Tips</span>
+                    </button>
+                </li>
+            </ul>
+                    <div class="tab-content" id="ingredientsList">
+                        <div class="tab-pane fade show active tab-content" id="ingredients" role="tabpanel">
+                            <div class="ingredient-list">
+                                <ul class="list-unstyled mb-0" id="ingredients-list">
+                                    <li class="d-flex mb-3">
+                                        <div class="ingredient-number me-3">1</div>
+                                        <span>2 large onions, thinly sliced</span>
+                                    </li>
+                                    <li class="d-flex mb-3">
+                                        <div class="ingredient-number me-3">2</div>
+                                        <span>3 tablespoons butter</span>
+                                    </li>
+                                    <li class="d-flex mb-3">
+                                        <div class="ingredient-number me-3">3</div>
+                                        <span>1 liter beef broth</span>
+                                    </li>
+                                    <li class="d-flex mb-3">
+                                        <div class="ingredient-number me-3">4</div>
+                                        <span>1/2 cup white wine</span>
+                                    </li>
+                                    <li class="d-flex mb-3">
+                                        <div class="ingredient-number me-3">5</div>
+                                        <span>2 bay leaves</span>
+                                    </li>
+                                    <li class="d-flex mb-3">
+                                        <div class="ingredient-number me-3">6</div>
+                                        <span>Fresh thyme</span>
+                                    </li>
+                                    <li class="d-flex mb-3">
+                                        <div class="ingredient-number me-3">7</div>
+                                        <span>Baguette slices</span>
+                                    </li>
+                                    <li class="d-flex">
+                                        <div class="ingredient-number me-3">8</div>
+                                        <span>200g Gruyère cheese, grated</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade tab-content" id="instructions" role="tabpanel">
+                            <div class="px-2" id="instructions-list">
+                                <div class="d-flex mb-4">
+                                    <div class="step-number me-3">1</div>
+                                    <div class="pt-1">
+                                        <p class="mb-0">Thinly slice the onions. Melt butter in a large pot over medium heat and add the onions.</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-4">
+                                    <div class="step-number me-3">2</div>
+                                    <div class="pt-1">
+                                        <p class="mb-0">Cook onions, stirring occasionally, for 30-40 minutes until deeply caramelized and golden brown.</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-4">
+                                    <div class="step-number me-3">3</div>
+                                    <div class="pt-1">
+                                        <p class="mb-0">Add white wine to deglaze the pot, scraping up any browned bits from the bottom.</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-4">
+                                    <div class="step-number me-3">4</div>
+                                    <div class="pt-1">
+                                        <p class="mb-0">Add beef broth, bay leaves, and fresh thyme. Bring to a simmer and cook for 20 minutes.</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex mb-4">
+                                    <div class="step-number me-3">5</div>
+                                    <div class="pt-1">
+                                        <p class="mb-0">Toast baguette slices until crisp. Ladle soup into oven-safe bowls, top with baguette slices and grated Gruyère.</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex">
+                                    <div class="step-number me-3">6</div>
+                                    <div class="pt-1">
+                                        <p class="mb-0">Broil until cheese is melted and bubbly. Serve immediately with extra thyme for garnish.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade tab-content" id="nutrition" role="tabpanel">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="nutrition-card d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="nutrition-icon bg-warning bg-opacity-25 text-warning me-3">
+                                                <i class="fas fa-fire"></i>
+                                            </div>
+                                            <span class="fw-medium">Calories</span>
+                                        </div>
+                                        <span class="fw-bold fs-5" id="calories-value">380 kcal</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="nutrition-card d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="nutrition-icon bg-primary bg-opacity-25 text-primary me-3">
+                                                <i class="fas fa-dumbbell"></i>
+                                            </div>
+                                            <span class="fw-medium">Protein</span>
+                                        </div>
+                                        <span class="fw-bold fs-5" id="protein-value">18g</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="nutrition-card d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="nutrition-icon bg-success bg-opacity-25 text-success me-3">
+                                                <i class="fas fa-wheat-awn"></i>
+                                            </div>
+                                            <span class="fw-medium">Carbohydrates</span>
+                                        </div>
+                                        <span class="fw-bold fs-5" id="carbs-value">32g</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="nutrition-card d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="nutrition-icon bg-danger bg-opacity-25 text-danger me-3">
+                                                <i class="fas fa-droplet"></i>
+                                            </div>
+                                            <span class="fw-medium">Fat</span>
+                                        </div>
+                                        <span class="fw-bold fs-5" id="fat-value">22g</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="nutrition-card d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="nutrition-icon bg-info bg-opacity-25 text-info me-3">
+                                                <i class="fas fa-seedling"></i>
+                                            </div>
+                                            <span class="fw-medium">Fiber</span>
+                                        </div>
+                                        <span class="fw-bold fs-5" id="fiber-value">3g</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="nutrition-card d-flex justify-content-between align-items-center">
+                                        <div class="d-flex align-items-center">
+                                            <div class="nutrition-icon bg-purple bg-opacity-25 text-purple me-3">
+                                                <i class="fas fa-cube"></i>
+                                            </div>
+                                            <span class="fw-medium">Sodium</span>
+                                        </div>
+                                        <span class="fw-bold fs-5" id="sodium-value">1200mg</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade tab-content" id="tips" role="tabpanel">
+                            <div id="tips-list">
+                                <div class="tip-card mb-3">
+                                    <div class="d-flex">
+                                        <i class="fas fa-circle-check text-warning me-3 mt-1"></i>
+                                        <p class="mb-0">Use a mix of yellow and red onions for deeper flavor in your caramelization.</p>
+                                    </div>
+                                </div>
+                                <div class="tip-card mb-3">
+                                    <div class="d-flex">
+                                        <i class="fas fa-circle-check text-warning me-3 mt-1"></i>
+                                        <p class="mb-0">Don't rush the onion caramelization process - low and slow is key for the best flavor.</p>
+                                    </div>
+                                </div>
+                                <div class="tip-card mb-3">
+                                    <div class="d-flex">
+                                        <i class="fas fa-circle-check text-warning me-3 mt-1"></i>
+                                        <p class="mb-0">Use a good quality beef broth or make your own for the richest soup base.</p>
+                                    </div>
+                                </div>
+                                <div class="tip-card">
+                                    <div class="d-flex">
+                                        <i class="fas fa-circle-check text-warning me-3 mt-1"></i>
+                                        <p class="mb-0">Gruyère cheese is traditional, but Swiss or provolone also work well for the topping.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-4 mt-4 border-top">
+                        <button id="try-another-btn" class="primary-btn">
+                            <i class="fas fa-rotate me-2"></i>Try Another Recipe
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
